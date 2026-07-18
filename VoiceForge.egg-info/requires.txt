@@ -1,0 +1,14 @@
+pymupdf>=1.24
+numpy>=2.0
+scikit-learn>=1.5
+sqlite-vec>=0.1.6
+watchdog>=4.0
+fastmcp>=3.0
+
+[nlp]
+spacy>=3.7
+
+[pg]
+psycopg[binary]>=3.2
+uvicorn>=0.30
+fastapi>=0.111
