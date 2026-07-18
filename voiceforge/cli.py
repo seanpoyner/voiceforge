@@ -77,6 +77,16 @@ def cmd_watch(args):
     return run_watch(config.load())
 
 
+def cmd_lint(args):
+    import json as _json
+    import sys as _sys
+    from .lint import lint
+    text = _sys.stdin.read() if args.path == "-" else open(args.path, encoding="utf-8").read()
+    result = lint(config.load(), text)
+    print(_json.dumps(result, indent=2))
+    return 0 if result["ok"] else 1
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="voiceforge")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -101,6 +111,10 @@ def main(argv=None):
     pq.set_defaults(fn=cmd_query)
 
     sub.add_parser("watch").set_defaults(fn=cmd_watch)
+
+    pl = sub.add_parser("lint", help="lint a draft against the owner's voice rules")
+    pl.add_argument("path", nargs="?", default="-", help="file to lint, or - for stdin")
+    pl.set_defaults(fn=cmd_lint)
 
     args = p.parse_args(argv)
     return args.fn(args)

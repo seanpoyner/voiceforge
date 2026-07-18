@@ -16,6 +16,7 @@ from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel
 
 from . import config
+from .lint import lint as _lint
 from .retrieve import retrieve as _retrieve
 from .store import get_store
 
@@ -53,6 +54,16 @@ def retrieve(req: RetrieveRequest, authorization: str | None = Header(None)) -> 
         raise HTTPException(status_code=400, detail="granularity must be auto|sentence|paragraph")
     return _retrieve(_cfg, _store, req.query, granularity=req.granularity,
                      k=min(50, max(1, req.k)), mode=req.mode)
+
+
+class LintRequest(BaseModel):
+    text: str
+
+
+@app.post("/lint")
+def lint(req: LintRequest, authorization: str | None = Header(None)) -> dict:
+    _auth(authorization)
+    return _lint(_cfg, req.text)
 
 
 def main() -> None:

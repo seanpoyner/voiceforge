@@ -60,7 +60,13 @@ python -m voiceforge.cli query "your draft sentence" --k 8 --mode hybrid
 python -m voiceforge.cli watch                   # live incremental re-index
 python -m voiceforge.serve_mcp                   # MCP tool: voice_retrieve
 python -m voiceforge.serve_api                   # REST endpoint (separate service)
+python -m voiceforge.cli lint draft.md           # voice rules check (voice-rules.yaml)
 ```
+
+`voice_lint` (also an MCP tool and REST `POST /lint`) checks any draft against
+your own banned and discouraged words in `voice-rules.yaml` at the vault root:
+per-match line, excerpt, reason, and documented exceptions. Retrieval answers
+how you sound; the linter answers what you never say.
 
 Then copy `voiceforge/profiles/template.py` to your own profile, point the
 include roots and walled rules at your corpus, and set

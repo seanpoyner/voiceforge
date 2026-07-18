@@ -16,6 +16,7 @@ import os
 from fastmcp import FastMCP
 
 from . import config
+from .lint import lint as _lint
 from .retrieve import retrieve as _retrieve
 from .store import get_store
 
@@ -29,6 +30,17 @@ mcp = FastMCP("VoiceForge")
 def voice_retrieve(query: str, granularity: str = "auto", k: int = 8,
                    mode: str = "hybrid") -> dict:
     return _retrieve(_cfg, _store, query, granularity=granularity, k=k, mode=mode)
+
+
+@mcp.tool(description=(
+    f"Lint a draft against {config.PROFILE.OWNER_NAME}'s voice rules: the "
+    "owner-maintained list of banned and discouraged words, phrases, and "
+    "punctuation (voice-rules.yaml in the vault). Returns every match with "
+    "line, excerpt, reason, and any documented exception ('unless'). `ok` is "
+    "false when any banned rule matches. Run this over every draft written on "
+    "the owner's behalf before rewriting or sending."))
+def voice_lint(text: str) -> dict:
+    return _lint(_cfg, text)
 
 
 def main():
